@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазины</title>
+</head>
+<body>
+<h1>Магазины</h1>
+<form action="/Shops/add" method="post">
+    <input type="text" name="name" placeholder="Имя" required>
+    <input type="text" name="address" placeholder="Адрес" required>
+    <input type="text" name="shopType" placeholder="Тип магазина" required>
+    <button type="submit">Добавить Магазин</button>
+</form>
+
+<h2>Все магазины:</h2>
+<ul>
+    <th:block th:each="shop : ${shops}">
+        <li>
+            <span th:text="${shop.Name} + ' ' + ${shop.Address} + ' ' + ${shop.ShopType}"></span>
+            <form action="/Shops/update" method="post" style="display:inline;">
+                <input type="hidden" name="id" th:value="${shop.id}"/>
+                <input type="text" name="name" placeholder="Имя" required/>
+                <input type="text" name="address" placeholder="Адрес" required/>
+                <input type="text" name="shopType" placeholder="Тип магазина" required/>
+                <button type="submit">Обновить</button>
+            </form>
+            <form action="/Shops/delete" method="post" style="display:inline;">
+                <input type="hidden" name="id" th:value="${shop.id}"/>
+                <button type="submit">Удалить</button>
+            </form>
+        </li>
+    </th:block>
+</ul>
+</body>
+</html>
